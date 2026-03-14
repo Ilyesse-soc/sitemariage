@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FAF5EC;
+  --cream-light: #FDFAF5;
+  --rose-powder: #E8C4C0;
+  --gold: #C9A84C;
+  --gold-light: #E8D5A3;
+  --charcoal: #2C2420;
+  --muted: #8C7B70;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-light);
+  color: var(--charcoal);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar élégant */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* Sélection texte */
+::selection {
+  background: var(--gold-light);
+  color: var(--charcoal);
+}
+
+/* Curseur personnalisé */
+* {
+  cursor: default;
+}
+a, button, [role="button"], input, label {
+  cursor: pointer;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 bg-charcoal text-cream-50 
+           font-inter font-light tracking-[0.15em] text-sm uppercase
+           transition-all duration-500 hover:bg-gold hover:text-charcoal
+           border border-charcoal hover:border-gold;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 border border-charcoal text-charcoal
+           font-inter font-light tracking-[0.15em] text-sm uppercase
+           transition-all duration-500 hover:bg-charcoal hover:text-cream-50;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 bg-gold text-white
+           font-inter font-light tracking-[0.15em] text-sm uppercase
+           transition-all duration-500 hover:bg-gold-deep;
+  }
+
+  .section-title {
+    @apply font-playfair text-3xl md:text-4xl lg:text-5xl text-charcoal leading-tight;
+  }
+
+  .section-subtitle {
+    @apply font-cormorant text-lg md:text-xl text-muted italic leading-relaxed;
+  }
+
+  .gold-divider {
+    @apply w-16 h-px bg-gold mx-auto my-6;
+  }
+
+  .mirror-card {
+    @apply relative overflow-hidden rounded-full aspect-square
+           bg-gradient-to-br from-cream-100 via-white to-cream-200
+           border border-gold/30 shadow-[0_20px_60px_rgba(201,168,76,0.15)];
+  }
+
+  .mirror-reflection {
+    background: linear-gradient(135deg, 
+      rgba(255,255,255,0.9) 0%, 
+      rgba(232,213,163,0.3) 30%, 
+      rgba(255,255,255,0.95) 50%,
+      rgba(232,213,163,0.2) 70%,
+      rgba(255,255,255,0.9) 100%
+    );
+  }
+
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-sm border border-white/80 
+           shadow-[0_4px_30px_rgba(0,0,0,0.05)];
+  }
+
+  .ornament {
+    @apply text-gold/60 text-2xl font-playfair italic;
+  }
+}
+
+/* Animation du reflet miroir */
+@keyframes mirrorShine {
+  0% { transform: translateX(-100%) rotate(35deg); opacity: 0; }
+  20% { opacity: 0.5; }
+  100% { transform: translateX(200%) rotate(35deg); opacity: 0; }
+}
+
+.mirror-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: mirrorShine 4s ease-in-out infinite;
+}
+
+/* Pétales flottants */
+@keyframes petalFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: petalFall linear infinite;
+}
